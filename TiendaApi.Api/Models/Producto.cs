@@ -64,7 +64,11 @@ public class Producto : ITimestamped {
             return false;
         }
 
-        return Imagen.StartsWith(IMAGE_LOCAL_PREFIX, StringComparison.OrdinalIgnoreCase);
+        // Local = ruta relativa del propio servicio (empieza por '/'); las
+        // externas son http(s) y NO empiezan por '/'. La serie usa varios
+        // esquemas reales (/storage/uploads, /uploads, /images/uploads): el
+        // prefijo exacto no servia como guard y dejaba el borrado MUERTO.
+        return Imagen.StartsWith("/", StringComparison.OrdinalIgnoreCase);
     }
 
     /// <summary>
