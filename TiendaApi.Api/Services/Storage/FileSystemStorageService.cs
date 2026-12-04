@@ -130,7 +130,16 @@ public class FileSystemStorageService : IStorageService {
     /// <param name="filename">Ruta relativa o absoluta del fichero.</param>
     /// <returns>Ruta absoluta del fichero en el sistema de archivos.</returns>
     public string GetFullPath(string filename) {
-        if (Path.IsPathRooted(filename)) {
+        if (string.IsNullOrEmpty(filename)) {
+            return filename;
+        }
+
+        // Rutas absolutas de disco (C:\...) se devuelven tal cual. Las URLs del
+        // almacén empiezan por '/' PERO no son rutas de disco: en Windows
+        // Path.IsPathRooted("/images/...") es true, se devolvía la URL tal cual,
+        // File.Exists miraba en la raíz del disco y el borrado era un no-op
+        // silencioso (nunca se borró ningún fichero con URL del almacén).
+        if (Path.IsPathRooted(filename) && !filename.StartsWith('/')) {
             return filename;
         }
 
@@ -143,6 +152,10 @@ public class FileSystemStorageService : IStorageService {
             cleanFilename = filename["/storage".Length..].TrimStart('/');
         } else if (filename.StartsWith(prefix, StringComparison.OrdinalIgnoreCase)) {
             cleanFilename = filename[prefix.Length..];
+        } else if (filename.StartsWith('/')) {
+            // Otra URL relativa del almacén (/uploads/..., /images/...): quita la
+            // barra inicial para poder combinarla con la raíz.
+            cleanFilename = filename.TrimStart('/');
         }
 
         return Path.Combine(_rootPath, cleanFilename);
