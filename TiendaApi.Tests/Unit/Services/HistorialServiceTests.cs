@@ -74,8 +74,8 @@ public class HistorialServiceTests {
     public async Task GetHistorialPrecios_SerieOk_DevuelveLaSerieDelRepositorio() {
         _productoRepository.Setup(r => r.FindByIdAsync(1)).ReturnsAsync(new Producto { Id = 1, Nombre = "Laptop" });
         var serie = new List<HistorialPrecioDto> {
-            new(DateTime.UtcNow.AddDays(-1), 1299.99),
-            new(DateTime.UtcNow.AddDays(-10), 1349.99)
+            new(DateTime.UtcNow.AddDays(-1), 1299.99m),
+            new(DateTime.UtcNow.AddDays(-10), 1349.99m)
         };
         _historialRepository.Setup(h => h.GetHistorialPreciosAsync(1, null, null, 50))
             .ReturnsAsync(serie);

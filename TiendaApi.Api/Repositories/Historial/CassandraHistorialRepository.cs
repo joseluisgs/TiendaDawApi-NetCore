@@ -85,7 +85,7 @@ public class CassandraHistorialRepository(ISession session) : IHistorialReposito
             cambios.Add(new CambioPrecioDto(
                 DateOnlyFrom(fila.GetValue<LocalDate>("fecha")),
                 fila.GetValue<long>("producto_id"),
-                fila.GetValue<double>("precio")));
+                fila.GetValue<decimal>("precio")));
         }
 
         // El IN no garantiza orden entre particiones: lo ordenamos en la app.
@@ -96,7 +96,7 @@ public class CassandraHistorialRepository(ISession session) : IHistorialReposito
     }
 
     /// <inheritdoc />
-    public async Task RegistrarPrecioAsync(long productoId, double precio) {
+    public async Task RegistrarPrecioAsync(long productoId, decimal precio) {
         DateTime ahora = DateTime.UtcNow;
 
         // 1) Q-A: una fila más en el histórico del producto (append-only, sin updates).

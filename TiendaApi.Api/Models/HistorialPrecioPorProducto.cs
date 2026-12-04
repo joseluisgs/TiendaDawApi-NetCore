@@ -21,5 +21,5 @@ public class HistorialPrecioPorProducto {
 
     /// <summary>Precio del producto en ese momento (snapshot; el precio anterior se deriva al leer).</summary>
     [Column("precio")]
-    public double Precio { get; set; }
+    public decimal Precio { get; set; }
 }
