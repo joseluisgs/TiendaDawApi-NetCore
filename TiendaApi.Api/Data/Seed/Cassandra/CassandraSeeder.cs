@@ -54,17 +54,17 @@ public class CassandraSeeder(ISession session, ILogger<CassandraSeeder> logger) 
         logger.LogInformation("Sembrando historial de precios en Cassandra...");
 
         // (producto, [(días hacia atrás, precio), ...]) — el último de cada uno es
-        // el precio actual de SqlSeeder: 1299.99 / 29.99 / 42.99.
-        var series = new (long ProductoId, (int Dias, double Precio)[] Puntos)[] {
-            (1, [(90, 1199.99), (75, 1249.99), (60, 1279.99), (40, 1349.99), (25, 1319.99), (10, 1299.99)]),
-            (2, [(80, 34.99), (55, 32.99), (30, 31.99), (12, 29.99)]),
-            (3, [(95, 46.99), (60, 44.99), (20, 42.99)])
+        // el precio actual de SqlSeeder: 1299.99m / 29.99m / 42.99m.
+        var series = new (long ProductoId, (int Dias, decimal Precio)[] Puntos)[] {
+            (1, [(90, 1199.99m), (75, 1249.99m), (60, 1279.99m), (40, 1349.99m), (25, 1319.99m), (10, 1299.99m)]),
+            (2, [(80, 34.99m), (55, 32.99m), (30, 31.99m), (12, 29.99m)]),
+            (3, [(95, 46.99m), (60, 44.99m), (20, 42.99m)])
         };
 
         int totalPuntos = 0;
 
-        foreach ((long productoId, (int Dias, double Precio)[] puntos) in series) {
-            foreach ((int dias, double precio) in puntos) {
+        foreach ((long productoId, (int Dias, decimal Precio)[] puntos) in series) {
+            foreach ((int dias, decimal precio) in puntos) {
                 DateTime fecha = DateTime.UtcNow.AddDays(-dias);
 
                 // Dual-write EXACTO de RegistrarPrecioAsync (Q-A + Q-C) pero con la

@@ -58,12 +58,12 @@ public class CassandraHistorialRepositoryTests {
 
     [Test]
     public async Task RegistrarPrecio_EscribeEnLasDosTablas_QA_Y_QC() {
-        await _repositorio.RegistrarPrecioAsync(ProductoDual, 1299.99);
+        await _repositorio.RegistrarPrecioAsync(ProductoDual, 1299.99m);
 
         // Q-A: el punto aparece en la serie del producto.
         IReadOnlyList<HistorialPrecioDto> serie =
             await _repositorio.GetHistorialPreciosAsync(ProductoDual, null, null, 10);
-        serie.Should().ContainSingle(p => p.Precio == 1299.99);
+        serie.Should().ContainSingle(p => p.Precio == 1299.99m);
 
         // Q-C: la MISMA escritura también cayó en el bucket del día. Dos INSERT
         // independientes SIN transacción repartida (diseño asumido en T9).
@@ -73,15 +73,15 @@ public class CassandraHistorialRepositoryTests {
             "SELECT precio FROM cambios_precio_por_fecha WHERE fecha = ? AND producto_id = ?",
             HoyUtc(), ProductoDual))).ToList();
         filas.Should().HaveCount(1);
-        filas[0].GetValue<double>("precio").Should().Be(1299.99);
+        filas[0].GetValue<decimal>("precio").Should().Be(1299.99m);
     }
 
     [Test]
     public async Task GetHistorialPrecios_OrdenDescPorClustering_SinOrderBy() {
         // Tres puntos con fechas fijas: el orden DEBE salir solo de la tabla.
-        await InsertarPuntoAsync(ProductoSerie, DateTime.UtcNow.AddDays(-30), 100.0);
-        await InsertarPuntoAsync(ProductoSerie, DateTime.UtcNow.AddDays(-10), 200.0);
-        await InsertarPuntoAsync(ProductoSerie, DateTime.UtcNow.AddDays(-1), 300.0);
+        await InsertarPuntoAsync(ProductoSerie, DateTime.UtcNow.AddDays(-30), 100.0m);
+        await InsertarPuntoAsync(ProductoSerie, DateTime.UtcNow.AddDays(-10), 200.0m);
+        await InsertarPuntoAsync(ProductoSerie, DateTime.UtcNow.AddDays(-1), 300.0m);
 
         IReadOnlyList<HistorialPrecioDto> serie =
             await _repositorio.GetHistorialPreciosAsync(ProductoSerie, null, null, 50);
@@ -89,7 +89,7 @@ public class CassandraHistorialRepositoryTests {
         serie.Should().HaveCount(3);
         // Mas reciente primero SIN ORDER BY en el SELECT: lo garantiza la
         // CLUSTERING KEY (fecha DESC) declarada en el esquema (T8).
-        serie.Select(p => p.Precio).Should().Equal(300.0, 200.0, 100.0);
+        serie.Select(p => p.Precio).Should().Equal(300.0m, 200.0m, 100.0m);
         serie.Select(p => p.Fecha).Should().BeInDescendingOrder();
 
         // Bonus: rango sobre la clustering key (desde/hasta) = solo el punto del
@@ -98,7 +98,7 @@ public class CassandraHistorialRepositoryTests {
         DateTime hasta = DateTime.UtcNow.AddDays(-5);
         IReadOnlyList<HistorialPrecioDto> rango =
             await _repositorio.GetHistorialPreciosAsync(ProductoSerie, desde, hasta, 50);
-        rango.Should().ContainSingle().Which.Precio.Should().Be(200.0);
+        rango.Should().ContainSingle().Which.Precio.Should().Be(200.0m);
     }
 
     [Test]
@@ -146,7 +146,7 @@ public class CassandraHistorialRepositoryTests {
         }
     }
 
-    private async Task InsertarPuntoAsync(long productoId, DateTime fecha, double precio) {
+    private async Task InsertarPuntoAsync(long productoId, DateTime fecha, decimal precio) {
         await _session.ExecuteAsync(new SimpleStatement(
             "INSERT INTO historial_precios_por_producto (producto_id, fecha, precio) VALUES (?, ?, ?)",
             productoId, fecha, precio));
@@ -154,7 +154,7 @@ public class CassandraHistorialRepositoryTests {
 
     /// <summary>
     ///     LocalDate del día de hoy (UTC), al ESTILO del repositorio: el driver
-    ///     3.23 no expone LocalDate.FromDateTime, se construye con los tres números.
+    ///     3.23m no expone LocalDate.FromDateTime, se construye con los tres números.
     /// </summary>
     private static LocalDate HoyUtc() {
         DateTime hoy = DateTime.UtcNow;
@@ -162,7 +162,7 @@ public class CassandraHistorialRepositoryTests {
     }
 
     private static string EncontrarRaizDelApi() {
-        // Desde bin/Debug/net10.0 caminamos hacia arriba hasta el csproj del Api.
+        // Desde bin/Debug/net10.0m caminamos hacia arriba hasta el csproj del Api.
         var dir = new DirectoryInfo(AppContext.BaseDirectory);
         while (dir is not null) {
             string csproj = Path.Combine(dir.FullName, "TiendaApi.Api", "TiendaApi.csproj");

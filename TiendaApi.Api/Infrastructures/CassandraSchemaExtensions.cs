@@ -60,7 +60,7 @@ public static class CassandraSchemaExtensions {
                                                        CREATE TABLE IF NOT EXISTS historial_precios_por_producto (
                                                            producto_id bigint,
                                                            fecha timestamp,
-                                                           precio double,
+                                                           precio decimal,
                                                            PRIMARY KEY (producto_id, fecha)
                                                        ) WITH CLUSTERING ORDER BY (fecha DESC)
                                                        """));
@@ -73,7 +73,7 @@ public static class CassandraSchemaExtensions {
                                                        CREATE TABLE IF NOT EXISTS cambios_precio_por_fecha (
                                                            fecha date,
                                                            producto_id bigint,
-                                                           precio double,
+                                                           precio decimal,
                                                            PRIMARY KEY (fecha, producto_id)
                                                        )
                                                        """));

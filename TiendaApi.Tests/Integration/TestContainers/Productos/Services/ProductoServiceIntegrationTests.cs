@@ -106,7 +106,7 @@ public class ProductoServiceIntegrationTests {
         // Testcontainers.Cassandra.
         services.AddScoped<IHistorialRepository>(sp => {
             var mockHistorial = new Mock<IHistorialRepository>();
-            mockHistorial.Setup(h => h.RegistrarPrecioAsync(It.IsAny<long>(), It.IsAny<double>()))
+            mockHistorial.Setup(h => h.RegistrarPrecioAsync(It.IsAny<long>(), It.IsAny<decimal>()))
                 .Returns(Task.CompletedTask);
             return mockHistorial.Object;
         });

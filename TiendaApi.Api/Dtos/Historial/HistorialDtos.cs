@@ -9,7 +9,7 @@ namespace TiendaApi.Api.Dtos.Historial;
 /// </summary>
 /// <param name="Fecha">Momento del cambio (UTC). El orden lo da la clustering key de la tabla.</param>
 /// <param name="Precio">Precio del producto en ese momento.</param>
-public record HistorialPrecioDto(DateTime Fecha, double Precio);
+public record HistorialPrecioDto(DateTime Fecha, decimal Precio);
 
 /// <summary>
 ///     Entrada del feed de actividad: un producto visto por un usuario (consulta Q-B).
@@ -26,4 +26,4 @@ public record VistaFeedDto(DateTime Fecha, long ProductoId, string Nombre);
 /// <param name="Fecha">Día del cambio (bucket de la partición).</param>
 /// <param name="ProductoId">Producto que cambió de precio.</param>
 /// <param name="Precio">Precio nuevo.</param>
-public record CambioPrecioDto(DateOnly Fecha, long ProductoId, double Precio);
+public record CambioPrecioDto(DateOnly Fecha, long ProductoId, decimal Precio);

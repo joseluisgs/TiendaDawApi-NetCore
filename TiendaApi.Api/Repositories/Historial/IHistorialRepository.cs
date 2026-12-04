@@ -48,7 +48,7 @@ public interface IHistorialRepository {
     /// <param name="productoId">Producto.</param>
     /// <param name="precio">Precio nuevo.</param>
     /// <returns>Tarea asíncrona.</returns>
-    Task RegistrarPrecioAsync(long productoId, double precio);
+    Task RegistrarPrecioAsync(long productoId, decimal precio);
 
     /// <summary>
     ///     Escritura de actividad (Q-B): registra la vista de un producto

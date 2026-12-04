@@ -13,8 +13,8 @@ public class HistorialDtosTests {
     public void HistorialPrecioDto_EsIgualEstructural_SiMismosValores() {
         var fecha = new DateTime(2026, 10, 29, 12, 0, 0, DateTimeKind.Utc);
 
-        var a = new HistorialPrecioDto(fecha, 1299.99);
-        var b = new HistorialPrecioDto(fecha, 1299.99);
+        var a = new HistorialPrecioDto(fecha, 1299.99m);
+        var b = new HistorialPrecioDto(fecha, 1299.99m);
 
         a.Should().Be(b);
         a.GetHashCode().Should().Be(b.GetHashCode());
@@ -22,12 +22,12 @@ public class HistorialDtosTests {
 
     [Test]
     public void HistorialPrecioDto_WithNoMutaElOriginal() {
-        var original = new HistorialPrecioDto(DateTime.UtcNow, 1299.99);
+        var original = new HistorialPrecioDto(DateTime.UtcNow, 1299.99m);
 
-        HistorialPrecioDto copia = original with { Precio = 1349.99 };
+        HistorialPrecioDto copia = original with { Precio = 1349.99m };
 
-        copia.Precio.Should().Be(1349.99);
-        original.Precio.Should().Be(1299.99);
+        copia.Precio.Should().Be(1349.99m);
+        original.Precio.Should().Be(1299.99m);
     }
 
     [Test]
@@ -41,7 +41,7 @@ public class HistorialDtosTests {
 
     [Test]
     public void CambioPrecioDto_FechaEsDateOnly_DeLaParticion() {
-        var cambio = new CambioPrecioDto(new DateOnly(2026, 10, 29), 1, 1299.99);
+        var cambio = new CambioPrecioDto(new DateOnly(2026, 10, 29), 1, 1299.99m);
 
         cambio.Fecha.DayNumber.Should().Be(new DateOnly(2026, 10, 29).DayNumber);
         cambio.ProductoId.Should().Be(1);

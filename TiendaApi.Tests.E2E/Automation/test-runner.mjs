@@ -1301,11 +1301,15 @@ let imagenProductoUrl = null;
     assertEq(st(r), 404, "status");
   });
 
-  await test("Storage: GET imagen subida → 200", async () => {
+  await test("Storage: GET imagen de producto borrado → 404", async () => {
+    // 🎓 La imagen se subió (PATCH imagen) al producto que DESPUÉS se borró
+    // (DELETE de arriba). Con el borrado de storage REAL (fix de IsLocalImage
+    // + GetFullPath) el fichero ya no existe. Antes este test pasaba a 200
+    // porque el borrado era un no-op silencioso y la imagen huérfana sobrevivía.
     assert(imagenProductoUrl, "sin imagen subida (ejecuta el upload antes)");
     const url = imagenProductoUrl.startsWith("http") ? imagenProductoUrl.replace(CONFIG.baseUrl, "") : imagenProductoUrl;
     const r = await req("GET", url);
-    assertEq(st(r), 200, "status");
+    assertEq(st(r), 404, "status");
   });
 
   // ============================ GRAPHQL ============================
