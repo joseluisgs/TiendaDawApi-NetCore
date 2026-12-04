@@ -417,7 +417,7 @@ public class ProductoService(
     /// </summary>
     private async Task RegistrarPrecioEnCassandra(Producto producto) {
         try {
-            await historialRepository.RegistrarPrecioAsync(producto.Id, (double)producto.Precio);
+            await historialRepository.RegistrarPrecioAsync(producto.Id, producto.Precio);
         } catch (Exception ex) {
             logger.LogWarning(ex,
                 "Cassandra: no se pudo registrar el precio del producto {Id} (modo degradado)", producto.Id);

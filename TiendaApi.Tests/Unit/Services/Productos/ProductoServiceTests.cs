@@ -619,7 +619,7 @@ public class ProductoServiceTests {
             p.Imagen == "rgb.png" &&
             p.CategoriaId == 3)), Times.Once);
         // El precio vario -> el punto se escribe en las series (Q-A + Q-C)
-        _mockHistorialRepo.Verify(r => r.RegistrarPrecioAsync(1, (double)79.99m), Times.Once);
+        _mockHistorialRepo.Verify(r => r.RegistrarPrecioAsync(1, 79.99m), Times.Once);
         // La cache de lectura se invalida para que el siguiente GET vea el cambio
         _mockCacheService.Verify(c => c.RemoveAsync("productos:1"), Times.Once);
     }
@@ -683,7 +683,7 @@ public class ProductoServiceTests {
             p.CategoriaId == 2)), Times.Once);
         // ...y al no variar el precio no se anade punto a la serie
         _mockHistorialRepo.Verify(
-            r => r.RegistrarPrecioAsync(It.IsAny<long>(), It.IsAny<double>()), Times.Never);
+            r => r.RegistrarPrecioAsync(It.IsAny<long>(), It.IsAny<decimal>()), Times.Never);
     }
 
     [Test]
@@ -704,7 +704,7 @@ public class ProductoServiceTests {
         result.IsSuccess.Should().BeTrue();
         _mockProductoRepo.Verify(r => r.UpdateAsync(It.Is<Producto>(p => p.Stock == 10)), Times.Once);
         _mockHistorialRepo.Verify(
-            r => r.RegistrarPrecioAsync(It.IsAny<long>(), It.IsAny<double>()), Times.Never);
+            r => r.RegistrarPrecioAsync(It.IsAny<long>(), It.IsAny<decimal>()), Times.Never);
     }
 
     [Test]
@@ -723,7 +723,7 @@ public class ProductoServiceTests {
         result.Error.Should().BeOfType<NotFoundError>();
         _mockProductoRepo.Verify(r => r.UpdateAsync(It.IsAny<Producto>()), Times.Never);
         _mockHistorialRepo.Verify(
-            r => r.RegistrarPrecioAsync(It.IsAny<long>(), It.IsAny<double>()), Times.Never);
+            r => r.RegistrarPrecioAsync(It.IsAny<long>(), It.IsAny<decimal>()), Times.Never);
     }
 
     #endregion
