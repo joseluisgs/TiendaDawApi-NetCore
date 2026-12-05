@@ -130,6 +130,12 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v4
 
+      # Gate de estructura de la documentación (scripts/scan-pre-indice.mjs):
+      # H1 → `## Índice` sin nada en medio (regla de la serie), enlaces entre
+      # guías y anclas internas resolubles. Node viene preinstalado en el runner.
+      - name: Validate doc structure (scan-pre-indice)
+        run: node scripts/scan-pre-indice.mjs
+
       - name: Setup .NET
         uses: actions/setup-dotnet@v4
         with:
