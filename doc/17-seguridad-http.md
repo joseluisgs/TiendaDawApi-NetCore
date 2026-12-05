@@ -991,6 +991,6 @@ Los contadores viven en `FixedWindowRateLimiter` (ventana fija con auto-replenis
 
 | Documento | Descripción |
 |-----------|-------------|
-| [12. JWT Authentication](doc/12-jwt-authentication.md) | Autenticación con tokens JWT |
-| [13. Autorización Roles](doc/13-autorizacion-roles.md) | Control de acceso basado en roles |
-| [23. Docker CI/CD](doc/23-docker-ci-cd.md) | Despliegue en contenedores |
+| [15. JWT Authentication](15-jwt-authentication.md) | Autenticación con tokens JWT |
+| [16. Autorización Roles](16-autorizacion-roles.md) | Control de acceso basado en roles |
+| [25. Docker](25-docker.md) | Despliegue en contenedores |

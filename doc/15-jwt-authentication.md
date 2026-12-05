@@ -1893,7 +1893,7 @@ Los tests del switch viven en tres archivos (27 tests):
 - `SignUpAsync_ConDatosValidos_DebeGuardarHashPbkdf2NoBcrypt` — el hash guardado empieza por `AQAAAA` (PBKDF2), nunca `$2a$` (BCrypt)
 - `LoginExternalAsync_UsuarioCreadoPorOAuth_NoDebePoderLoginConPassword` — un usuario OAuth no tiene contraseña
 
-**Ver también**: [OAuth 2.0 Externo](16-oauth2-external-login.md)
+**Ver también**: OAuth 2.0 Externo (guía no incluida en esta variante) · [16. Autorización y roles](16-autorizacion-roles.md)
 
 ## 15.9. Cuándo Usar Cada Enfoque
 
